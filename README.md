@@ -1,7 +1,7 @@
 # CrowFoundry app connectors
 
 Public connection metadata and desktop extension packaging for G86 Racing,
-Neptivum, Recolor the Past, HomeTape, DownWash, and Crowdoc. Product application source
+Neptivum, Recolor the Past, HomeTape, DownWash, Crowdoc and proRēķins. Product application source
 and credentials are not part of this distribution.
 
 The authoritative catalog is the [official MCP Registry](https://registry.modelcontextprotocol.io).
@@ -56,7 +56,14 @@ node --test crowdoc/test/connector.test.js
 npx @anthropic-ai/mcpb@2.1.2 validate crowdoc/manifest.json
 npx @anthropic-ai/mcpb@2.1.2 pack crowdoc crowdoc-1.0.0.mcpb
 mcp-publisher validate registry/crowdoc.server.json
+
+node --test prorekins/test/connector.test.js
+npx @anthropic-ai/mcpb@2.1.2 validate prorekins/manifest.json
+npx @anthropic-ai/mcpb@2.1.2 pack prorekins prorekins-1.0.0.mcpb
+mcp-publisher validate registry/prorekins.server.json
 ```
+
+Set `PROREKINS_MCP_HELPER` to a `prorekins-mcp` binary to also check the manifest against the real helper.
 
 The Crowdoc tests run on macOS or Linux. Set `CROWDOC_MCP_HELPER` to a
 `crowdoc-mcp` binary to also check the manifest's tool list against the real
@@ -76,6 +83,7 @@ rollback evidence before publishing scoped website discovery metadata.
 | DownWash | Local macOS app stdio extension | Install DownWash 1.0.1 build 11 or later and its `downwash-1.1.0.mcpb` bundle |
 | HomeTape | Local macOS stdio extension | Install the macOS HomeTape app and its `.mcpb` bundle |
 | Crowdoc | Local macOS and Windows app stdio extension | Install Crowdoc and its `crowdoc-1.0.0.mcpb` bundle |
+| proRēķins | Local macOS (and Windows, with helper path) app stdio extension | Install proRēķins and its `prorekins-1.0.0.mcpb` bundle |
 
 ## DownWash
 

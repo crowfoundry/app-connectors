@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.crowfoundry/prorekins",
+  "title": "proRēķins",
+  "description": "Prepare, validate and manage Latvian e-invoices with the installed proRēķins app.",
+  "version": "1.0.0",
+  "websiteUrl": "https://prorekins.lv/en/ai",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/crowfoundry/app-connectors/releases/download/v1.3.0/prorekins-1.0.0.mcpb",
+      "fileSha256": "8f5a925498e181960b56f3e0841c6e9dc50bcb3b62f716610950a578bf431cc4",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

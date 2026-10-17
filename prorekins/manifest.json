@@ -1,0 +1,173 @@
+{
+  "manifest_version": "0.3",
+  "name": "prorekins",
+  "display_name": "proRēķins",
+  "version": "1.0.0",
+  "description": "Prepare, validate and manage Latvian e-invoices with the installed proRēķins app.",
+  "long_description": "Connects Claude Desktop or another MCPB client to the MCP helper bundled with the installed proRēķins app for macOS (Windows: set the helper path). proRēķins prepares EN 16931 / Peppol BIS Billing 3.0 e-invoices and PDFs, validates incoming XML and keeps the invoice archive on the device. Automation is available after the current terms are accepted in the app and can be turned off in Settings → AI assistants; select your own company there. The app asks the user to approve each client and scope; issuing, edits, deletion, file delivery, backup merge and VID submission each need a fresh confirmation in the app. Plan allowances are the same as in the app. The plan tool only shows the normal options in the app; the assistant never pays. No hosted service is involved and invoices stay on the device.",
+  "author": {
+    "name": "SIA CrowFoundry",
+    "url": "https://crowfoundry.com"
+  },
+  "homepage": "https://prorekins.lv",
+  "documentation": "https://prorekins.lv/en/ai",
+  "support": "https://prorekins.lv/en/help",
+  "privacy_policies": [
+    "https://prorekins.lv/en/privacy"
+  ],
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "PROREKINS_MCP_PATH": "${user_config.helper_path}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "prorekins_capabilities",
+      "description": "Discover available tools, real styles/catalogue and sanitized plan allowances; no invoice content or credentials."
+    },
+    {
+      "name": "prorekins_list_invoices",
+      "description": "Page the selected company invoice archive. No raw PDF or filesystem paths."
+    },
+    {
+      "name": "prorekins_get_invoice",
+      "description": "Read selected-company invoice facts, totals and validation, optionally original XML; PDF delivery is only through export_invoice."
+    },
+    {
+      "name": "prorekins_calculate",
+      "description": "Calculate exact invoice totals and findings through the real core. Never reads file paths."
+    },
+    {
+      "name": "prorekins_validate",
+      "description": "Validate inline UTF-8 invoice XML, supplied as xml or data_base64. Paths and entity declarations are rejected."
+    },
+    {
+      "name": "prorekins_save_draft",
+      "description": "Create or replace an unissued outgoing draft for the selected company after confirmation. Raw invoice attachments/file paths are refused."
+    },
+    {
+      "name": "prorekins_preview",
+      "description": "Render a free PNG page for an invoice or inline draft; never returns or exports the underlying PDF."
+    },
+    {
+      "name": "prorekins_issue_invoice",
+      "description": "Ask the human to issue this saved draft. Gapless immutable numbering and actual monthly allowance apply; output may use PDF allowance."
+    },
+    {
+      "name": "prorekins_export_invoice",
+      "description": "Confirm delivery of original XML or newly rendered PDF/XML batch to this client. Every PDF delivery uses its normal monthly allowance."
+    },
+    {
+      "name": "prorekins_delete_invoice",
+      "description": "Ask the human to remove a draft or archive entry; numbered tombstones and immutable accounting evidence are preserved."
+    },
+    {
+      "name": "prorekins_set_invoice_status",
+      "description": "Confirm an archive status update; invoice contents remain immutable."
+    },
+    {
+      "name": "prorekins_list_companies",
+      "description": "Page the own-company directory after consent; the human selects automation company in the app."
+    },
+    {
+      "name": "prorekins_save_company",
+      "description": "Confirm creating/updating company data. Keys/VID credentials/consent are never accepted."
+    },
+    {
+      "name": "prorekins_delete_company",
+      "description": "Confirm removing selected own company. Existing numbered archive records remain protected."
+    },
+    {
+      "name": "prorekins_list_partners",
+      "description": "Page the shared device partner directory after its explicit scope consent."
+    },
+    {
+      "name": "prorekins_save_partner",
+      "description": "Confirm creating/updating a partner in the shared device directory."
+    },
+    {
+      "name": "prorekins_delete_partner",
+      "description": "Confirm removing a partner from the shared device directory."
+    },
+    {
+      "name": "prorekins_lookup_partner",
+      "description": "Use default-enabled, user-disableable register/VIES lookup and jurisdiction checks. Cannot change lookup settings or diagnostic permissions."
+    },
+    {
+      "name": "prorekins_settings",
+      "description": "Read safe presentation settings or confirm a bounded update. Automation/security/legal/diagnostic/lookup settings and credentials cannot be changed."
+    },
+    {
+      "name": "prorekins_import_invoice",
+      "description": "Confirm importing supplied UTF-8 XML bytes with immutable original and validation. No source paths; buyer must match selected own company."
+    },
+    {
+      "name": "prorekins_vid_status",
+      "description": "Read sanitized selected-company VID configuration/status without credentials."
+    },
+    {
+      "name": "prorekins_vid_import",
+      "description": "Confirm importing selected-company VID inbox within its paid allowance."
+    },
+    {
+      "name": "prorekins_vid_send",
+      "description": "Ask the human to send this immutable outgoing XML to VID. Uses configured device credentials; uncertain previous sends are never blindly retried."
+    },
+    {
+      "name": "prorekins_backup",
+      "description": "Confirm a portable backup scoped to the selected company and referenced partners. Every included PDF uses export allowance; secrets, consent and automation permissions are excluded."
+    },
+    {
+      "name": "prorekins_restore_backup",
+      "description": "Confirm merge of an uploaded bounded selected-company backup. Other-company rows/references/settings and imported keys/consent/automation grants are rejected. Whole-device replace is available only in the app UI."
+    },
+    {
+      "name": "prorekins_accounting_export",
+      "description": "Confirm a selected-company accountant batch using existing eligibility and actual user mappings; original XML is preserved and PDFs are counted."
+    },
+    {
+      "name": "prorekins_request_plans",
+      "description": "Only show normal plan options inside the app. Agents cannot pay, provide proofs, accept terms or redeem billing data automatically."
+    },
+    {
+      "name": "prorekins_read_artifact",
+      "description": "Read this session authorized export as base64 pages up to 256KiB; arbitrary paths and other sessions are unavailable. Artifacts expire on revocation or after10minutes."
+    }
+  ],
+  "prompts_generated": true,
+  "keywords": [
+    "e-invoice",
+    "Peppol",
+    "EN 16931",
+    "Latvia",
+    "VID",
+    "local app"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "helper_path": {
+      "type": "string",
+      "title": "proRēķins MCP helper",
+      "description": "Leave empty on macOS for /Applications/prorekins.app/Contents/MacOS/prorekins-mcp. On Windows, or for another folder, copy the path of prorekins-mcp(.exe) beside the installed app (Settings → AI assistants).",
+      "default": "",
+      "required": false
+    }
+  }
+}
