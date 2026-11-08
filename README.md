@@ -59,7 +59,7 @@ mcp-publisher validate registry/crowdoc.server.json
 
 node --test prorekins/test/connector.test.js
 npx @anthropic-ai/mcpb@2.1.2 validate prorekins/manifest.json
-npx @anthropic-ai/mcpb@2.1.2 pack prorekins prorekins-1.0.0.mcpb
+npx @anthropic-ai/mcpb@2.1.2 pack prorekins prorekins-1.1.0.mcpb
 mcp-publisher validate registry/prorekins.server.json
 ```
 
@@ -83,7 +83,7 @@ rollback evidence before publishing scoped website discovery metadata.
 | DownWash | Local macOS app stdio extension | Install DownWash 1.0.1 build 11 or later and its `downwash-1.1.0.mcpb` bundle |
 | HomeTape | Local macOS stdio extension | Install the macOS HomeTape app and its `.mcpb` bundle |
 | Crowdoc | Local macOS and Windows app stdio extension | Install Crowdoc and its `crowdoc-1.0.0.mcpb` bundle |
-| proRēķins | Local macOS (and Windows, with helper path) app stdio extension | Install proRēķins and its `prorekins-1.0.0.mcpb` bundle |
+| proRēķins | Local macOS (and Windows, with helper path) app stdio extension | Install proRēķins 1.1.0 or later and its `prorekins-1.1.0.mcpb` bundle |
 
 ## DownWash
 
@@ -128,6 +128,6 @@ On Windows, the Microsoft Store app provides the execution alias `%LOCALAPPDATA%
 - [DownWash AI/MCP guide](https://crowfoundry.com/downwash/ai) — installed app, free previews, verified paid processing, and native purchases.
 - [Crowdoc AI/MCP guide](https://crowfoundry.com/crowdoc/ai) — installed app, document typesetting, free documents, and the in-app unlock.
 
-The three account servers require OAuth browser authorization or a scoped API key. In a tester with an **Auth Header** field, use `Bearer <your token or scoped API key>`; a connection without credentials reports an authentication error. Crowdoc, DownWash and HomeTape run locally through their installed apps. The retired DownWash HTTP URL returns `410 Gone` with the native installation guide.
+The three account servers require OAuth browser authorization or a scoped API key. In a tester with an **Auth Header** field, use `Bearer <your token or scoped API key>`; a connection without credentials reports an authentication error. Crowdoc, DownWash, HomeTape and proRēķins run locally through their installed apps. The retired DownWash HTTP URL returns `410 Gone` with the native installation guide.
 
-All six entries are active in the official registry under `com.crowfoundry`. The [company discovery index](https://crowfoundry.com/.well-known/mcp.json) links the individual records, transports, and guides. Each product publishes readable AI documentation and machine descriptors; live tool schemas remain authoritative for capabilities. Native mobile bridge changes require a new installed app release.
+The official registry uses the `com.crowfoundry` namespace. The [company discovery index](https://crowfoundry.com/.well-known/mcp.json) links the individual records, transports, and guides. Each product publishes readable AI documentation and machine descriptors; live tool schemas remain authoritative for capabilities. Native mobile bridge changes require a new installed app release.

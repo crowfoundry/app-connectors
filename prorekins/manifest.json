@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "prorekins",
   "display_name": "proRēķins",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Prepare, validate and manage Latvian e-invoices with the installed proRēķins app.",
-  "long_description": "Connects Claude Desktop or another MCPB client to the MCP helper bundled with the installed proRēķins app for macOS (Windows: set the helper path). proRēķins prepares EN 16931 / Peppol BIS Billing 3.0 e-invoices and PDFs, validates incoming XML and keeps the invoice archive on the device. Automation is available after the current terms are accepted in the app and can be turned off in Settings → AI assistants; select your own company there. The app asks the user to approve each client and scope; issuing, edits, deletion, file delivery, backup merge and VID submission each need a fresh confirmation in the app. Plan allowances are the same as in the app. The plan tool only shows the normal options in the app; the assistant never pays. No hosted service is involved and invoices stay on the device.",
+  "long_description": "Connects an MCPB client to the helper bundled with the installed proRēķins desktop app. Use proRēķins 1.1.0 or later for the full tool list, including batch XML import, quote conversion, receivables, bank reconciliation, delivery evidence and month-end review. Open the app, accept the current terms, enable AI assistants, and select your company. The app enforces client and scope permissions, confirmations, and plan allowances. The connector runs locally. An AI client you approve can process the information you give it.",
   "author": {
     "name": "SIA CrowFoundry",
     "url": "https://crowfoundry.com"
@@ -141,6 +141,54 @@
     {
       "name": "prorekins_read_artifact",
       "description": "Read this session authorized export as base64 pages up to 256KiB; arbitrary paths and other sessions are unavailable. Artifacts expire on revocation or after10minutes."
+    },
+    {
+      "name": "prorekins_preview_incoming_batch",
+      "description": "Review up to 25 incoming XML invoices for the selected company and identify invalid files and duplicates. Each file is at most 16 MiB and the batch is at most 64 MiB."
+    },
+    {
+      "name": "prorekins_archive_incoming_batch",
+      "description": "Confirm and archive validated incoming XML addressed to the selected company. Original XML is preserved and duplicate files are skipped."
+    },
+    {
+      "name": "prorekins_list_quotes",
+      "description": "Page quotes for the selected company, including the linked draft for converted quotes."
+    },
+    {
+      "name": "prorekins_convert_quote",
+      "description": "Confirm conversion of an accepted quote into one editable invoice draft. Repeated conversion returns the same invoice ID."
+    },
+    {
+      "name": "prorekins_receivables",
+      "description": "Read paged outstanding outgoing invoices and exact totals by currency and aging bucket for the selected company."
+    },
+    {
+      "name": "prorekins_list_bank_transfers",
+      "description": "Read the selected company bank reconciliation inbox or inspect one transfer and its eligible invoices. Bank descriptions and account details are omitted."
+    },
+    {
+      "name": "prorekins_allocate_bank_transfer",
+      "description": "Confirm replacing all allocations of a selected-company transfer. Pass an empty list to remove its allocations."
+    },
+    {
+      "name": "prorekins_record_payment",
+      "description": "Confirm a manual payment against a selected-company invoice using its current outstanding balance."
+    },
+    {
+      "name": "prorekins_record_delivery_evidence",
+      "description": "Confirm recording evidence of a completed external delivery. This updates the local archive."
+    },
+    {
+      "name": "prorekins_month_end_review",
+      "description": "Review a Pro or Max month-end package, including totals, missing source files, and unresolved items. Review spends no PDF allowance."
+    },
+    {
+      "name": "prorekins_month_end_export",
+      "description": "Confirm delivery of a Pro or Max month-end ZIP with a manifest and original XML. Included PDFs use the normal allowance."
+    },
+    {
+      "name": "prorekins_verify_backup",
+      "description": "Check integrity and recoverable coverage of a selected-company portable backup without merging it into the archive."
     }
   ],
   "prompts_generated": true,

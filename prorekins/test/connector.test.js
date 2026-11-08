@@ -135,6 +135,7 @@ test('manifest lists exactly the tools of the real helper', {skip: (!process.env
   const session = connect(t, {PROREKINS_MCP_PATH: helper});
   const init = await session.request(1, 'initialize', {protocolVersion: '2025-06-18', capabilities: {}, clientInfo: {name: 'connector-test', version: '1'}});
   assert.equal(init.result.serverInfo.name, 'prorekins');
+  assert.equal(init.result.serverInfo.version, manifest.version);
   session.send({method: 'notifications/initialized'});
   const {result} = await session.request(2, 'tools/list');
   assert.deepEqual(result.tools.map(tool => tool.name).sort(), manifest.tools.map(tool => tool.name).sort());
