@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.crowfoundry/flagline",
+  "title": "Flagline",
+  "description": "Check nearby mesh links and coordinate one private circle with the installed Flagline app.",
+  "version": "1.0.0",
+  "websiteUrl": "https://crowfoundry.com/flagline/ai",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/crowfoundry/app-connectors/releases/download/v1.5.0/flagline-1.0.0.mcpb",
+      "fileSha256": "8ff8e79cee50eadf57280b8d4c08a1b922eef01bb267531ca21cf807ddfd8117",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

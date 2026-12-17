@@ -11,6 +11,10 @@ allowances, and paid entitlements as the product API. Desktop extensions
 connect to the installed app; they do not upload local media or grant themselves
 permission to process it.
 
+## Flagline
+
+Install [Flagline](https://crowfoundry.com/flagline) on your Mac. Start a session in **Settings → AI control (MCP)**, then use the private connection in the [Flagline extension](flagline/README.md). Basic provides read-only link diagnostics. Pro lets you grant chat or mesh control for a session. An authorized client can queue messages and change settings without a second prompt. Keep the token out of conversations and stop the session when done.
+
 ## HomeTape
 
 Install HomeTape with the bundled MCP helper, then install `hometape-1.0.0.mcpb`
@@ -57,6 +61,11 @@ npx @anthropic-ai/mcpb@2.1.2 validate crowdoc/manifest.json
 npx @anthropic-ai/mcpb@2.1.2 pack crowdoc crowdoc-1.0.0.mcpb
 mcp-publisher validate registry/crowdoc.server.json
 
+node --test flagline/test/connector.test.js
+npx @anthropic-ai/mcpb validate flagline/manifest.json
+npx @anthropic-ai/mcpb pack flagline flagline-1.0.0.mcpb
+mcp-publisher validate registry/flagline.server.json
+
 node --test prorekins/test/connector.test.js
 npx @anthropic-ai/mcpb@2.1.2 validate prorekins/manifest.json
 npx @anthropic-ai/mcpb@2.1.2 pack prorekins prorekins-1.1.0.mcpb
@@ -81,6 +90,7 @@ rollback evidence before publishing scoped website discovery metadata.
 | Recolor the Past | Authenticated Streamable HTTP | https://api.recolorthepast.com/mcp |
 | Neptivum | Authenticated Streamable HTTP | https://api.neptivum.com/mcp |
 | DownWash | Local macOS app stdio extension | Install DownWash 1.0.1 build 11 or later and its `downwash-1.1.0.mcpb` bundle |
+| Flagline | Local macOS extension to the installed app | Install Flagline 1.0 or later and its `flagline-1.0.0.mcpb` bundle |
 | HomeTape | Local macOS stdio extension | Install the macOS HomeTape app and its `.mcpb` bundle |
 | Crowdoc | Local macOS and Windows app stdio extension | Install Crowdoc and its `crowdoc-1.0.0.mcpb` bundle |
 | proRēķins | Local macOS (and Windows, with helper path) app stdio extension | Install proRēķins 1.1.0 or later and its `prorekins-1.1.0.mcpb` bundle |
@@ -120,6 +130,8 @@ The extension lists the app's eleven tools: `crowdoc_capabilities`, `crowdoc_ins
 On Windows, the Microsoft Store app provides the execution alias `%LOCALAPPDATA%\Microsoft\WindowsApps\crowdoc-mcp.exe`. Crowdoc shows its exact helper path in Settings → AI assistants. On iPhone, iPad and Android, on-device assistants use Crowdoc's Shortcuts and Android automation action instead. See [Crowdoc's AI/MCP guide](https://crowfoundry.com/crowdoc/ai) for tools, permissions, free documents and the unlock.
 
 ## Product guides and authentication
+
+- [Flagline MCP guide](https://crowfoundry.com/flagline/ai) — permissions, tools, local connection and revocation.
 
 - [G86 Racing AI/MCP guide](https://g86racing.com/ai) — cloud sessions, telemetry, tracks, vehicles, drivers, teams and Pit Wall operations.
 - [Neptivum AI/MCP guide](https://neptivum.com/ai) — synced boating records and account workflows.

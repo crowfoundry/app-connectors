@@ -1,0 +1,35 @@
+{
+  "manifest_version": "0.3",
+  "name": "flagline",
+  "display_name": "Flagline",
+  "version": "1.0.0",
+  "description": "Check nearby mesh links and coordinate one private circle with the installed Flagline app.",
+  "long_description": "Connect to a session that you start in Flagline 1.0 or later on this Mac. Basic offers diagnostics. Pro lets you grant chat or mesh control separately. A client with chat access can read and queue messages without a second prompt. Only connect clients you trust. Stop the session in Flagline to revoke its token. The connector uses the loopback interface. The AI client may send information to its provider.",
+  "author": {"name": "SIA CrowFoundry", "url": "https://crowfoundry.com"},
+  "homepage": "https://crowfoundry.com/flagline",
+  "documentation": "https://crowfoundry.com/flagline/ai",
+  "support": "https://crowfoundry.com/flagline/support",
+  "privacy_policies": ["https://crowfoundry.com/flagline/privacy"],
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {"FLAGLINE_SESSION": "${user_config.session}"}
+    }
+  },
+  "tools_generated": true,
+  "keywords": ["mesh", "Bluetooth", "off-grid", "messaging", "Flagline"],
+  "compatibility": {"platforms": ["darwin"], "runtimes": {"node": ">=18.0.0"}},
+  "user_config": {
+    "session": {
+      "type": "string",
+      "title": "Private Flagline connection",
+      "description": "Start AI control in Flagline on this Mac and paste Copy connection here. Keep this secret out of chats. Replace it when you restart the session.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
