@@ -1,0 +1,14 @@
+{
+  "manifest_version":"0.3","name":"tape-check","display_name":"Tape Check","version":"1.0.0",
+  "description":"Inspect video, audio, subtitles and segmented playout with the Tape Check desktop app.",
+  "long_description":"Connect to an operator-approved Tape Check desktop session. Review delivery measurements, compare encodes and retrieve reports. Requires access to the private desktop preview with Pro or a full demo. No bundled media engine.",
+  "author":{"name":"SIA CrowFoundry","url":"https://crowfoundry.com"},
+  "homepage":"https://github.com/crowfoundry/app-connectors/tree/main/tape-check",
+  "documentation":"https://github.com/crowfoundry/app-connectors/blob/main/tape-check/README.md",
+  "privacy_policies":["https://github.com/crowfoundry/app-connectors/blob/main/tape-check/README.md#privacy"],
+  "icon":"icon.png",
+  "server":{"type":"node","entry_point":"server/index.js","mcp_config":{"command":"node","args":["${__dirname}/server/index.js"],"env":{"TAPE_CHECK_TOKEN":"${user_config.token}"}}},
+  "tools_generated":true,"keywords":["video","quality control","broadcast","audio","subtitles","HLS","DASH"],
+  "compatibility":{"platforms":["darwin","win32","linux"],"runtimes":{"node":">=22.0.0"}},
+  "user_config":{"token":{"type":"string","title":"Tape Check session token","description":"In desktop Preferences, start a session, then use Copy token. Keep this value out of conversations. Replace it for each new session.","sensitive":true,"required":true}}
+}

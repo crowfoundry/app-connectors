@@ -11,6 +11,10 @@ allowances, and paid entitlements as the product API. Desktop extensions
 connect to the installed app; they do not upload local media or grant themselves
 permission to process it.
 
+## Tape Check
+
+Use [Tape Check](tape-check/README.md) to review file and playout evidence, inspect frames, run checks and export reports from a private desktop session. [Local API specification](tape-check/openapi.json).
+
 ## Flagline
 
 Install [Flagline](https://crowfoundry.com/flagline) on your Mac. Start a session in **Settings → AI control (MCP)**, then use the private connection in the [Flagline extension](flagline/README.md). Basic provides read-only link diagnostics. Pro lets you grant chat or mesh control for a session. An authorized client can queue messages and change settings without a second prompt. Keep the token out of conversations and stop the session when done.
